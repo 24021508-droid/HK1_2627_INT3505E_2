@@ -1,0 +1,39 @@
+name: Session 11 - Flask image
+on:
+  push:
+    paths:
+      - api_session_11/lab01/**
+      - .github/workflows/session11-lab01.yml
+  pull_request:
+    paths:
+      - api_session_11/lab01/**
+      - .github/workflows/session11-lab01.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: flask-books:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build --tag "$IMAGE" api_session_11/lab01
+      - name: Smoke test container
+        id: smoke
+        run: |
+          docker run -d --name books -p 127.0.0.1:8000:8000 "$IMAGE"
+          curl -fsS --retry 10 --retry-all-errors http://127.0.0.1:8000/health | jq -e '.status == "ok"'
+          curl -fsS http://127.0.0.1:8000/api/v1/books | jq -e '.[0].id == 1'
+      - name: Container logs
+        if: failure() && steps.smoke.outcome == 'failure'
+        run: docker logs books
+      - name: Save tagged image
+        run: docker save "$IMAGE" | gzip > flask-books.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flask-books-${{ github.sha }}
+          path: flask-books.tar.gz

@@ -1,0 +1,19 @@
+JWT without token -> HTTP 401
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'
+Strict-Transport-Security: max-age=31556926; includeSubDomains
+Login -> HTTP 200
+Rotate refresh token -> HTTP 200
+Reject used refresh token -> HTTP 401
+Reject blank content -> HTTP 400
+Create -> HTTP 201
+List -> HTTP 200
+Read -> HTTP 200
+Update -> HTTP 200
+Delete -> HTTP 204
+Read deleted post -> HTTP 404
+Login limit attempt 2 -> HTTP 200
+Login limit attempt 3 -> HTTP 200
+Login limit attempt 4 -> HTTP 200
+Login limit attempt 5 -> HTTP 200
+Login limit attempt 6 -> HTTP 429

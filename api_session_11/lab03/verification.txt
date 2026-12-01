@@ -1,0 +1,4 @@
+Prometheus target http://api:8000/metrics: up
+Grafana alert Flask HTTP 5xx above 10%: firing (health: ok)
+Grafana last alert evaluation: 2026-12-01T06:54:00Z
+Dashboard queries with data: 4
