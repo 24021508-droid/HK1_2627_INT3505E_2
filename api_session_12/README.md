@@ -1,4 +1,4 @@
-# Bài tập về nhà Buổi 11: Phân tích Public API — Design Patterns & Anti-Patterns
+# Bài tập về nhà Buổi 12: Phân tích Public API — Design Patterns & Anti-Patterns
 
 ## 1. Giới thiệu API được phân tích
 
