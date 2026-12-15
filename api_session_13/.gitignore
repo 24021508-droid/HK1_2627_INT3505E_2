@@ -1,1 +1,4 @@
-/instance/
+instance/
+/lab02/build/
+/lab02/dist/
+/lab02/src/*.egg-info/

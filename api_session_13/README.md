@@ -2,6 +2,8 @@
 
 API quản lý hạn dùng theo lô, lưu SQLite và trả danh sách theo hạn gần nhất. [Business plan (PDF)](business_plan.pdf)
 
+[Lab 01 · Pricing và usage](lab01/README.md) · [Lab 02 · Python SDK](lab02/README.md) · [Lab 03 · Analytics](lab03/README.md)
+
 ## Chạy và kiểm thử trên PowerShell
 
 Dùng Python 3.12 và chạy từ thư mục gốc của repo.
